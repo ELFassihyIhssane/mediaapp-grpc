@@ -43,7 +43,7 @@ public class CreatorGrpcService extends CreatorServiceGrpc.CreatorServiceImplBas
 
     @Override
     public void getCreatorVideos(CreatorIdRequest request, StreamObserver<VideoStream> responseObserver) {
-        // vérifier que le creator existe
+
         if (creatorRepo.findById(request.getId()).isEmpty()) {
             responseObserver.onError(Status.NOT_FOUND.withDescription("Creator not found: " + request.getId()).asRuntimeException());
             return;

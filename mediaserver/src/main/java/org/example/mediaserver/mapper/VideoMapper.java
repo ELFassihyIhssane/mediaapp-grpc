@@ -20,7 +20,7 @@ public class VideoMapper {
                 req.getTitle(),
                 req.getDescription(),
                 req.getUrl(),
-                req.getDurationSeconds(), // <-- duration_seconds -> durationSeconds en Java
+                req.getDurationSeconds(),
                 creatorMapper.fromProto(req.getCreator())
         );
     }

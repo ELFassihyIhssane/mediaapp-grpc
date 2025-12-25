@@ -34,18 +34,18 @@ public class VideoGrpcService extends VideoServiceGrpc.VideoServiceImplBase {
     @Override
     public void uploadVideo(UploadVideoRequest request, StreamObserver<Video> responseObserver) {
         try {
-            // 1) générer id vidéo
+
             String videoId = UUID.randomUUID().toString();
 
-            // 2) sauvegarder creator (si pas déjà)
+
             CreatorEntity creator = creatorMapper.fromProto(request.getCreator());
             creatorRepo.save(creator);
 
-            // 3) mapper request -> entity et save
+
             VideoEntity entity = videoMapper.fromUploadRequest(videoId, request);
             videoRepo.save(entity);
 
-            // 4) entity -> proto et répondre
+
             Video video = videoMapper.toProto(entity);
             responseObserver.onNext(video);
             responseObserver.onCompleted();

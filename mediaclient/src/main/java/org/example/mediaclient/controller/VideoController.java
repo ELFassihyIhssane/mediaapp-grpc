@@ -16,7 +16,7 @@ public class VideoController {
         this.videoService = videoService;
     }
 
-    // POST /api/addVideo avec body JSON
+
     @PostMapping("/addVideo")
     public VideoDto uploadVideo(@RequestBody VideoDto body) {
 
@@ -38,7 +38,7 @@ public class VideoController {
         return videoService.uploadVideo(req);
     }
 
-    // GET /api/video/{id}
+
     @GetMapping("/video/{id}")
     public VideoDto getVideo(@PathVariable String id) {
         return videoService.getVideo(id);
